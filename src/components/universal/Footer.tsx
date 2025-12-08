@@ -8,254 +8,242 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Footer: React.FC = () => {
   const footerRef = useRef<HTMLElement>(null);
+  const topLeftRef = useRef<HTMLDivElement>(null);
+  const topCenterRef = useRef<HTMLDivElement>(null);
+  const topRightRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
-  const linksRef = useRef<HTMLDivElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const bottomLeftRef = useRef<HTMLDivElement>(null);
+  const bottomCenterRef = useRef<HTMLDivElement>(null);
+  const bottomRightRef = useRef<HTMLDivElement>(null);
+  const copyrightRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Name animation
+      // Top section animation - staggered from left to right
       gsap.fromTo(
-        nameRef.current,
-        { opacity: 0, y: 100, clipPath: "inset(100% 0 0 0)" },
+        [topLeftRef.current, topCenterRef.current, topRightRef.current],
+        { opacity: 0, y: 30 },
         {
           opacity: 1,
           y: 0,
-          clipPath: "inset(0% 0 0 0)",
-          duration: 1.2,
+          duration: 0.8,
+          stagger: 0.15,
           ease: "power3.out",
           scrollTrigger: {
             trigger: footerRef.current,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Large name animation - spectacular reveal
+      gsap.fromTo(
+        nameRef.current,
+        { 
+          opacity: 0, 
+          y: 80,
+          scale: 0.95,
+          clipPath: "inset(100% 0 0 0)" 
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          clipPath: "inset(0% 0 0 0)",
+          duration: 1.4,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: nameRef.current,
             start: "top 90%",
             toggleActions: "play none none reverse",
           },
         }
       );
 
-      // Links animation
+      // Bottom section animation - staggered
       gsap.fromTo(
-        linksRef.current?.children || [],
+        [bottomLeftRef.current, bottomCenterRef.current, bottomRightRef.current],
         { opacity: 0, y: 20 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          stagger: 0.1,
+          duration: 0.7,
+          stagger: 0.12,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: linksRef.current,
-            start: "top 95%",
+            trigger: nameRef.current,
+            start: "top 70%",
             toggleActions: "play none none reverse",
           },
         }
       );
 
-      // Bottom row animation
+      // Copyright animation
       gsap.fromTo(
-        bottomRef.current,
+        copyrightRef.current,
         { opacity: 0 },
         {
           opacity: 1,
-          duration: 0.8,
-          delay: 0.4,
+          duration: 0.6,
+          delay: 0.5,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: footerRef.current,
-            start: "top 90%",
+            trigger: nameRef.current,
+            start: "top 70%",
             toggleActions: "play none none reverse",
           },
         }
       );
+
+      // Hover animations for links
+      const links = footerRef.current?.querySelectorAll("a");
+      links?.forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          gsap.to(link, {
+            x: 3,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+        link.addEventListener("mouseleave", () => {
+          gsap.to(link, {
+            x: 0,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+      });
     });
 
     return () => ctx.revert();
   }, []);
 
-  const quickLinks = [
-    { name: "Home", href: "#" },
-    { name: "Projects", href: "#projects" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Blog", href: "#blog" },
-    { name: "Contact", href: "#contact" },
-  ];
-
-  const socialLinks = [
-    { name: "GitHub", href: "#" },
-    { name: "LinkedIn", href: "#" },
-    { name: "Twitter", href: "#" },
-    { name: "Dribbble", href: "#" },
-  ];
-
   return (
     <footer
       ref={footerRef}
-      className="relative py-16 md:py-24"
+      className="relative py-16 md:py-24 lg:py-32"
       style={{
-        backgroundColor: "var(--bg-dark)",
-        borderTop: "1px solid var(--border-color)",
+        backgroundColor: "#2C3639",
+        color: "#EEEEEE",
       }}
     >
-      <div className="container mx-auto px-6 lg:px-16">
+      <div className="container mx-auto px-6 md:px-12 lg:px-20">
+        {/* Top Section - 3 Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-16 md:mb-24">
+          {/* Left - Passion Statement */}
+          <div ref={topLeftRef}>
+            <p
+              className="text-sm md:text-base leading-relaxed"
+              style={{ 
+                color: "#A6B0B5",
+                fontWeight: 300,
+                lineHeight: "1.7"
+              }}
+            >
+              Passion is to develop thing's & give a premium experience. By birth, I am a Bengali so a great foodie at the same time, love to explore the world also, love to consume different culture.
+            </p>
+          </div>
+
+          {/* Center - Experience */}
+          <div ref={topCenterRef} className="flex flex-col items-start md:items-center gap-2">
+            <p
+              className="text-sm md:text-base font-light"
+              style={{ color: "#EEEEEE" }}
+            >
+              2 Years of Experience
+            </p>
+            <a
+              href="#projects"
+              className="text-sm md:text-base underline transition-colors"
+              style={{ color: "#EEEEEE" }}
+            >
+              View work
+            </a>
+          </div>
+
+          {/* Right - Location */}
+          <div ref={topRightRef} className="flex flex-col items-start md:items-end gap-2">
+            <p
+              className="text-sm md:text-base font-light"
+              style={{ color: "#EEEEEE" }}
+            >
+              Kolkata, West Bengal
+            </p>
+            <p
+              className="text-sm md:text-base font-light"
+              style={{ color: "#EEEEEE" }}
+            >
+              2025
+            </p>
+          </div>
+        </div>
+
         {/* Large Name */}
         <h2
           ref={nameRef}
-          className="text-[14vw] md:text-[10vw] lg:text-[8vw] font-extrabold leading-none tracking-tighter text-center mb-12 md:mb-16"
-          style={{ color: "var(--text-primary)" }}
+          className="text-[15vw] md:text-[12vw] lg:text-[10rem] font-extrabold leading-none tracking-tight text-center mb-16 md:mb-24"
+          style={{ 
+            color: "#EEEEEE",
+            fontFamily: "var(--font-telegraf)",
+            letterSpacing: "-0.02em"
+          }}
         >
           SOUVIK KARFA
         </h2>
 
-        {/* Links Section */}
-        <div
-          ref={linksRef}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12 md:mb-16"
-        >
-          {/* Quick Links */}
-          <div>
-            <h4
-              className="text-sm font-extrabold mb-4 uppercase tracking-wider"
-              style={{ color: "var(--accent)" }}
+        {/* Bottom Section - 3 Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
+          {/* Left - Contact */}
+          <div ref={bottomLeftRef}>
+            <p
+              className="text-sm md:text-base mb-1"
+              style={{ color: "#EEEEEE", fontWeight: 300 }}
             >
-              Navigation
-            </h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-sm font-light transition-colors hover:text-[#76ABAE]"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+              contact
+            </p>
           </div>
 
-          {/* Social Links */}
-          <div>
-            <h4
-              className="text-sm font-extrabold mb-4 uppercase tracking-wider"
-              style={{ color: "var(--accent)" }}
-            >
-              Social
-            </h4>
-            <ul className="space-y-2">
-              {socialLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-sm font-light transition-colors hover:text-[#76ABAE]"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4
-              className="text-sm font-extrabold mb-4 uppercase tracking-wider"
-              style={{ color: "var(--accent)" }}
-            >
-              Contact
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="mailto:hello@souvikkarfa.com"
-                  className="text-sm font-light transition-colors hover:text-[#76ABAE]"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  hello@souvikkarfa.com
-                </a>
-              </li>
-              <li>
-                <span
-                  className="text-sm font-light"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  India
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Status */}
-          <div>
-            <h4
-              className="text-sm font-extrabold mb-4 uppercase tracking-wider"
-              style={{ color: "var(--accent)" }}
-            >
-              Status
-            </h4>
-            <div className="flex items-center gap-2">
-              <span
-                className="w-2 h-2 rounded-full animate-pulse"
-                style={{ backgroundColor: "#22c55e" }}
-              />
-              <span
-                className="text-sm font-light"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                Available for work
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Row */}
-        <div
-          ref={bottomRef}
-          className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
-          style={{ borderTop: "1px solid var(--border-color)" }}
-        >
-          <p
-            className="text-sm font-light text-center md:text-left"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            © {new Date().getFullYear()} Souvik Karfa. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-6">
+          {/* Center - Email */}
+          <div ref={bottomCenterRef} className="flex items-center md:justify-center">
             <a
-              href="#"
-              className="text-sm font-light transition-colors hover:text-[#76ABAE]"
-              style={{ color: "var(--text-secondary)" }}
+              href="mailto:souvikkarfa40227@gmail.com"
+              className="text-sm md:text-base transition-colors"
+              style={{ color: "#EEEEEE", fontWeight: 300 }}
+            >
+              souvikkarfa40227@gmail.com
+            </a>
+          </div>
+
+          {/* Right - Privacy Policy */}
+          <div ref={bottomRightRef} className="flex items-center md:justify-end">
+            <a
+              href="#privacy"
+              className="text-sm md:text-base transition-colors"
+              style={{ color: "#EEEEEE", fontWeight: 300 }}
             >
               Privacy Policy
             </a>
-            <a
-              href="#"
-              className="text-sm font-light transition-colors hover:text-[#76ABAE]"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              Terms of Service
-            </a>
           </div>
+        </div>
 
-          <a
-            href="#"
-            className="flex items-center gap-2 text-sm font-normal transition-all hover:gap-3"
-            style={{ color: "var(--accent)" }}
+        {/* Copyright */}
+        <div className="text-center mt-16">
+          <p
+            ref={copyrightRef}
+            className="text-xs md:text-sm"
+            style={{ color: "#A6B0B5", fontWeight: 300 }}
           >
-            Back to top
-            <span>↑</span>
-          </a>
+            Created with love by Souvik Karfa @2025
+          </p>
         </div>
       </div>
 
-      {/* Decorative gradient */}
+      {/* Decorative gradient overlay */}
       <div
-        className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-32 -z-10"
+        className="absolute bottom-0 left-0 w-full h-64 pointer-events-none -z-10"
         style={{
-          background:
-            "radial-gradient(ellipse at center bottom, rgba(118, 171, 174, 0.1) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse at center bottom, rgba(118, 171, 174, 0.08) 0%, transparent 60%)",
         }}
       />
     </footer>

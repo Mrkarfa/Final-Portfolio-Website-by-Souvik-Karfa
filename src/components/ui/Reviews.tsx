@@ -14,57 +14,76 @@ interface Review {
   company: string;
   content: string;
   avatar: string;
-  rating: number;
+  logo?: string;
 }
 
 const reviews: Review[] = [
   {
     id: 1,
-    name: "Sarah Johnson",
-    role: "Product Manager",
-    company: "TechCorp",
+    name: "John Shahawy",
+    role: "Founder at Moonbeam",
+    company: "and Rogue",
     content:
-      "Working with Souvik was an absolute pleasure. His attention to detail and ability to translate complex requirements into elegant solutions is remarkable. The final product exceeded our expectations.",
+      "Manu was quick to respond, very professional, and delivered a website within a week. It was a good job. Looking forward to collaborating again",
     avatar: "/Gemini_Generated_Image_2epnm82epnm82epn.png",
-    rating: 5,
   },
   {
     id: 2,
-    name: "Michael Chen",
-    role: "CEO",
-    company: "StartupXYZ",
+    name: "John Ferry",
+    role: "President at TAC",
+    company: "CEO at Rogue",
     content:
-      "Souvik delivered our web application on time and with exceptional quality. His technical expertise and communication skills made the development process smooth and efficient.",
+      "Excellent communication and professionalism from the start and throughout. Happily and calmly accepted and entertained our additional out-of-scope requests as well. Good open-minded approach to suggestions, ideas and feedback and a humble way to deal with differences of understanding. An excellent experience overall, we will certainly re-engage Manu for future requirements, can't wait to do another job together.",
     avatar: "/Gemini_Generated_Image_km3lm9km3lm9km3l.png",
-    rating: 5,
+    logo: "/Navigation Bar.png",
   },
   {
     id: 3,
-    name: "Emily Davis",
-    role: "Creative Director",
-    company: "DesignStudio",
+    name: "Asriel Han",
+    role: "Founder / CTO at Adverx",
+    company: "AI",
     content:
-      "The animations and interactions Souvik created for our website are stunning. He has a unique ability to blend creativity with technical precision. Highly recommended!",
+      "The work that Manu did laid the foundation of online education that we provide today. The website he built for us is used by thousands of students every day. He took the",
     avatar: "/coffee.jpg",
-    rating: 5,
+  },
+  {
+    id: 4,
+    name: "Henrik Söderlund",
+    role: "CTO at Creme Digital",
+    company: "",
+    content:
+      "I've been working with Manu for a couple of months now and I can't express enough how impressed I am with his talent. Manu's JavaScript/React web UI programming skills are through the roof. He's helped us in bring website and made it highly dynamic and visually compelling. What amazes me is how fast he works and how easy it is to coordinate with him. I'm in the process of helping him get started right into an Astro framework project, and we have a streamlined workflow that provides him access to Figma, a GitHub repo, and a Slack channel. He's extremely responsive and communication is",
+    avatar: "/Gemini_Generated_Image_2epnm82epnm82epn.png",
+  },
+  {
+    id: 5,
+    name: "Ray Thai",
+    role: "",
+    company: "",
+    content:
+      "lot of direction changes and rapid iterations this way. Manu took everything in stride, demonstrating excellent communication skills and a willingness to collaborate. He was patient with our feedback and always open to meeting and discussing new ideas, ensuring the final product aligned with our evolving vision. We had originally scoped our project with Manu to be a limited engagement for a website pages. Manu went beyond our expectation, working quickly, comprehensively and across a larger scope than envisioned, so we expanded the engagement. I'd recommend Manu to any company, especially startups, looking for a talented and adaptable website developer.",
+    avatar: "/Gemini_Generated_Image_km3lm9km3lm9km3l.png",
   },
 ];
 
 const Reviews: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
+  const sectionNumberLeftRef = useRef<HTMLDivElement>(null);
+  const sectionNumberRightRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const cardsContainerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header animation
+      // Section numbers animation
       gsap.fromTo(
-        headerRef.current,
-        { opacity: 0, y: 50 },
+        sectionNumberLeftRef.current,
+        { opacity: 0, x: -50 },
         {
           opacity: 1,
-          y: 0,
+          x: 0,
           duration: 1,
           ease: "power3.out",
           scrollTrigger: {
@@ -75,26 +94,80 @@ const Reviews: React.FC = () => {
         }
       );
 
-      // Cards animation
+      gsap.fromTo(
+        sectionNumberRightRef.current,
+        { opacity: 0, x: 50 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Title animation
+      gsap.fromTo(
+        titleRef.current,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          delay: 0.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Cards stagger animation with masonry effect
       const cards = cardsContainerRef.current?.querySelectorAll(".review-card");
       cards?.forEach((card, index) => {
         gsap.fromTo(
           card,
-          { opacity: 0, y: 80, scale: 0.9 },
+          { opacity: 0, y: 60, scale: 0.95 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
             duration: 0.8,
-            delay: index * 0.2,
-            ease: "power3.out",
+            delay: index * 0.15,
+            ease: "power2.out",
             scrollTrigger: {
               trigger: cardsContainerRef.current,
-              start: "top 85%",
+              start: "top 75%",
               toggleActions: "play none none reverse",
             },
           }
         );
+
+        // Hover animation
+        const cardElement = card as HTMLElement;
+        cardElement.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            y: -8,
+            scale: 1.02,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+
+        cardElement.addEventListener("mouseleave", () => {
+          gsap.to(card, {
+            y: 0,
+            scale: 1,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
       });
     });
 
@@ -110,158 +183,203 @@ const Reviews: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const renderStars = (rating: number) => {
-    return [...Array(5)].map((_, i) => (
-      <span
-        key={i}
-        className="text-lg"
-        style={{ color: i < rating ? "var(--accent)" : "var(--border-color)" }}
-      >
-        ★
-      </span>
-    ));
-  };
-
   return (
     <section
       ref={sectionRef}
       id="reviews"
-      className="relative py-20 md:py-32 overflow-hidden"
+      className="relative py-16 md:py-24 lg:py-32 overflow-hidden"
       style={{ backgroundColor: "var(--bg-dark)" }}
     >
-      <div className="container mx-auto px-6 lg:px-16">
-        {/* Section Header */}
-        <div ref={headerRef} className="text-center mb-12 md:mb-16">
-          <span
-            className="text-sm font-light tracking-widest uppercase mb-4 block"
-            style={{ color: "var(--accent)" }}
-          >
-            Testimonials
-          </span>
-          <h2
-            className="text-3xl md:text-4xl lg:text-5xl font-extrabold"
-            style={{ color: "var(--text-primary)" }}
-          >
-            What People Say
-          </h2>
+      <div className="container mx-auto px-4 md:px-6 lg:px-16">
+        {/* Section Header with Numbers */}
+        <div ref={headerRef} className="relative mb-12 md:mb-20">
+          <div className="flex items-center justify-between md:justify-center gap-4 md:gap-8 lg:gap-12">
+            {/* Left Section Number */}
+            <div
+              ref={sectionNumberLeftRef}
+              className="text-sm md:text-base lg:text-lg font-light tracking-wider"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              05//
+            </div>
+
+            {/* Title */}
+            <h2
+              ref={titleRef}
+              className="text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.3em] uppercase"
+              style={{ color: "var(--text-primary)" }}
+            >
+              REVIEWS
+            </h2>
+
+            {/* Right Section Number */}
+            <div
+              ref={sectionNumberRightRef}
+              className="text-sm md:text-base lg:text-lg font-light tracking-wider"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              //06
+            </div>
+          </div>
         </div>
 
-        {/* Desktop Grid */}
+        {/* Desktop Masonry Grid */}
         <div
           ref={cardsContainerRef}
-          className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          className="hidden md:block"
+          style={{
+            columnCount: 2,
+            columnGap: "1.5rem",
+          }}
         >
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="review-card p-6 lg:p-8 rounded-2xl transition-all hover:scale-105"
+              className="review-card mb-6 break-inside-avoid"
               style={{
-                backgroundColor: "rgba(238, 238, 238, 0.02)",
-                border: "1px solid var(--border-color)",
+                display: "inline-block",
+                width: "100%",
               }}
             >
-              {/* Rating */}
-              <div className="flex gap-1 mb-4">
-                {renderStars(review.rating)}
-              </div>
-
-              {/* Content */}
-              <p
-                className="text-base font-light leading-relaxed mb-6"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                &ldquo;{review.content}&rdquo;
-              </p>
-
-              {/* Author */}
               <div
-                className="flex items-center gap-4 pt-4"
-                style={{ borderTop: "1px solid var(--border-color)" }}
+                className="p-6 lg:p-8 rounded-lg"
+                style={{
+                  backgroundColor: "rgba(238, 238, 238, 0.03)",
+                  border: "1px solid rgba(238, 238, 238, 0.1)",
+                  transition: "all 0.3s ease",
+                }}
               >
-                <div className="relative w-12 h-12 rounded-full overflow-hidden">
-                  <Image
-                    src={review.avatar}
-                    alt={review.name}
-                    fill
-                    className="object-cover"
-                  />
+                {/* Header with Avatar and Logo */}
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0">
+                      <Image
+                        src={review.avatar}
+                        alt={review.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <h4
+                        className="text-sm md:text-base font-semibold leading-tight"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        {review.name}
+                      </h4>
+                      <p
+                        className="text-xs md:text-sm font-light leading-tight mt-0.5"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {review.role}
+                      </p>
+                      {review.company && (
+                        <p
+                          className="text-xs font-light leading-tight"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
+                          {review.company}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Company Logo */}
+                  {review.logo && (
+                    <div className="relative w-16 h-8 shrink-0">
+                      <Image
+                        src={review.logo}
+                        alt="Company logo"
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <h4
-                    className="text-base font-extrabold"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {review.name}
-                  </h4>
-                  <p
-                    className="text-sm font-light"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {review.role}, {review.company}
-                  </p>
-                </div>
+
+                {/* Review Content */}
+                <p
+                  className="text-sm md:text-base font-light leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  &ldquo;{review.content}&rdquo;
+                </p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Mobile Carousel */}
+        {/* Mobile Single Column */}
         <div className="md:hidden">
           <div className="relative overflow-hidden">
             <div
-              className="flex transition-transform duration-500"
+              className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${activeIndex * 100}%)` }}
             >
               {reviews.map((review) => (
                 <div key={review.id} className="min-w-full px-2">
                   <div
-                    className="p-6 rounded-2xl"
+                    className="p-6 rounded-lg"
                     style={{
-                      backgroundColor: "rgba(238, 238, 238, 0.02)",
-                      border: "1px solid var(--border-color)",
+                      backgroundColor: "rgba(238, 238, 238, 0.03)",
+                      border: "1px solid rgba(238, 238, 238, 0.1)",
                     }}
                   >
-                    {/* Rating */}
-                    <div className="flex gap-1 mb-4">
-                      {renderStars(review.rating)}
+                    {/* Header with Avatar and Logo */}
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0">
+                          <Image
+                            src={review.avatar}
+                            alt={review.name}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                        <div>
+                          <h4
+                            className="text-sm font-semibold leading-tight"
+                            style={{ color: "var(--text-primary)" }}
+                          >
+                            {review.name}
+                          </h4>
+                          <p
+                            className="text-xs font-light leading-tight mt-0.5"
+                            style={{ color: "var(--text-secondary)" }}
+                          >
+                            {review.role}
+                          </p>
+                          {review.company && (
+                            <p
+                              className="text-xs font-light leading-tight"
+                              style={{ color: "var(--text-secondary)" }}
+                            >
+                              {review.company}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Company Logo */}
+                      {review.logo && (
+                        <div className="relative w-16 h-8 shrink-0">
+                          <Image
+                            src={review.logo}
+                            alt="Company logo"
+                            fill
+                            className="object-contain"
+                          />
+                        </div>
+                      )}
                     </div>
 
-                    {/* Content */}
+                    {/* Review Content */}
                     <p
-                      className="text-base font-light leading-relaxed mb-6"
+                      className="text-sm font-light leading-relaxed"
                       style={{ color: "var(--text-secondary)" }}
                     >
                       &ldquo;{review.content}&rdquo;
                     </p>
-
-                    {/* Author */}
-                    <div
-                      className="flex items-center gap-4 pt-4"
-                      style={{ borderTop: "1px solid var(--border-color)" }}
-                    >
-                      <div className="relative w-12 h-12 rounded-full overflow-hidden">
-                        <Image
-                          src={review.avatar}
-                          alt={review.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div>
-                        <h4
-                          className="text-base font-extrabold"
-                          style={{ color: "var(--text-primary)" }}
-                        >
-                          {review.name}
-                        </h4>
-                        <p
-                          className="text-sm font-light"
-                          style={{ color: "var(--text-secondary)" }}
-                        >
-                          {review.role}, {review.company}
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </div>
               ))}
@@ -274,14 +392,15 @@ const Reviews: React.FC = () => {
               <button
                 key={index}
                 onClick={() => setActiveIndex(index)}
-                className="w-2 h-2 rounded-full transition-all"
+                className="h-2 rounded-full transition-all duration-300"
                 style={{
                   backgroundColor:
                     index === activeIndex
                       ? "var(--accent)"
-                      : "var(--border-color)",
+                      : "rgba(238, 238, 238, 0.2)",
                   width: index === activeIndex ? "24px" : "8px",
                 }}
+                aria-label={`Go to review ${index + 1}`}
               />
             ))}
           </div>
@@ -290,11 +409,11 @@ const Reviews: React.FC = () => {
 
       {/* Background decorations */}
       <div
-        className="absolute top-0 left-1/4 w-64 h-64 rounded-full blur-3xl -z-10 opacity-5"
+        className="absolute top-1/4 left-0 w-96 h-96 rounded-full blur-3xl -z-10 opacity-10"
         style={{ backgroundColor: "var(--accent)" }}
       />
       <div
-        className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-3xl -z-10 opacity-5"
+        className="absolute bottom-0 right-0 w-96 h-96 rounded-full blur-3xl -z-10 opacity-10"
         style={{ backgroundColor: "var(--accent)" }}
       />
     </section>

@@ -8,74 +8,121 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Contact: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
+  const sectionNumberRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const contactInfoRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const infoRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
-    subject: "",
     message: "",
   });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header animation
-      gsap.fromTo(
-        headerRef.current,
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Form animation
-      const formElements = formRef.current?.querySelectorAll(".form-group");
-      formElements?.forEach((el, index) => {
+      // Section number animation
+      if (sectionNumberRef.current) {
         gsap.fromTo(
-          el,
-          { opacity: 0, x: -50 },
+          sectionNumberRef.current.children,
+          { opacity: 0, y: -20 },
           {
             opacity: 1,
-            x: 0,
-            duration: 0.6,
-            delay: index * 0.1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.2,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: formRef.current,
-              start: "top 85%",
+              trigger: sectionRef.current,
+              start: "top 80%",
               toggleActions: "play none none reverse",
             },
           }
         );
-      });
+      }
 
-      // Info animation
-      gsap.fromTo(
-        infoRef.current?.children || [],
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: infoRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    });
+      // Heading animation
+      if (headingRef.current) {
+        gsap.fromTo(
+          headingRef.current,
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // Contact info animation
+      if (contactInfoRef.current) {
+        const infoItems = contactInfoRef.current.querySelectorAll(".contact-info-item");
+        gsap.fromTo(
+          infoItems,
+          { opacity: 0, x: -30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.6,
+            stagger: 0.15,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: contactInfoRef.current,
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // Form fields animation
+      if (formRef.current) {
+        const formFields = formRef.current.querySelectorAll(".form-field");
+        gsap.fromTo(
+          formFields,
+          { opacity: 0, x: 30 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: formRef.current,
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // Button animation
+      if (buttonRef.current) {
+        gsap.fromTo(
+          buttonRef.current,
+          { opacity: 0, scale: 0.9 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            ease: "back.out(1.7)",
+            scrollTrigger: {
+              trigger: buttonRef.current,
+              start: "top 90%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+    }, sectionRef);
 
     return () => ctx.revert();
   }, []);
@@ -91,7 +138,6 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
     console.log("Form submitted:", formData);
   };
 
@@ -99,8 +145,9 @@ const Contact: React.FC = () => {
     e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     gsap.to(e.target, {
-      borderColor: "#76ABAE",
+      borderBottomColor: "#76ABAE",
       duration: 0.3,
+      ease: "power2.out",
     });
   };
 
@@ -108,8 +155,25 @@ const Contact: React.FC = () => {
     e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     gsap.to(e.target, {
-      borderColor: "rgba(238, 238, 238, 0.1)",
+      borderBottomColor: "rgba(255, 255, 255, 0.2)",
       duration: 0.3,
+      ease: "power2.out",
+    });
+  };
+
+  const handleButtonHover = () => {
+    gsap.to(buttonRef.current, {
+      scale: 1.05,
+      duration: 0.3,
+      ease: "power2.out",
+    });
+  };
+
+  const handleButtonLeave = () => {
+    gsap.to(buttonRef.current, {
+      scale: 1,
+      duration: 0.3,
+      ease: "power2.out",
     });
   };
 
@@ -117,121 +181,171 @@ const Contact: React.FC = () => {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative py-20 md:py-32"
-      style={{ backgroundColor: "var(--bg-dark)" }}
+      className="relative min-h-screen flex items-center justify-center py-20 px-6 md:px-12 lg:px-24"
+      style={{
+        backgroundColor: "#2C3E50",
+      }}
     >
-      <div className="container mx-auto px-6 lg:px-16">
+      <div className="w-full max-w-7xl">
         {/* Section Header */}
-        <div ref={headerRef} className="text-center mb-12 md:mb-16">
-          <h2
-            className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4"
-            style={{ color: "var(--text-primary)" }}
+        <div
+          ref={sectionNumberRef}
+          className="flex items-center justify-between mb-8 md:mb-12"
+        >
+          <span
+            className="text-sm md:text-base tracking-wider"
+            style={{ color: "rgba(255, 255, 255, 0.6)" }}
           >
-            Contact me
-          </h2>
-          <p
-            className="text-base md:text-lg font-light max-w-xl mx-auto"
-            style={{ color: "var(--text-secondary)" }}
+            06//
+          </span>
+          <span
+            className="text-sm md:text-base tracking-wider"
+            style={{ color: "rgba(255, 255, 255, 0.6)" }}
           >
-            Have a project in mind? Let&apos;s work together to bring your ideas
-            to life.
-          </p>
+            CONTACT
+          </span>
+          <span
+            className="text-sm md:text-base tracking-wider"
+            style={{ color: "rgba(255, 255, 255, 0.6)" }}
+          >
+            //06
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Contact Form */}
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 space-y-6"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="form-group">
+        {/* Main Heading */}
+        <h2
+          ref={headingRef}
+          className="text-5xl md:text-7xl lg:text-8xl font-bold text-center mb-16 md:mb-24"
+          style={{ color: "#FFFFFF" }}
+        >
+          Contact me
+        </h2>
+
+        {/* Two Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+          {/* Left Column - Contact Information */}
+          <div ref={contactInfoRef} className="space-y-6">
+            <div className="contact-info-item">
+              <p
+                className="text-base md:text-lg"
+                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+              >
+                souvikkarfa40227@gmail.com
+              </p>
+            </div>
+            <div className="contact-info-item">
+              <p
+                className="text-base md:text-lg"
+                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+              >
+                Ph No. - 7872132879
+              </p>
+            </div>
+            <div className="contact-info-item">
+              <p
+                className="text-base md:text-lg"
+                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+              >
+                Kala Bagan, Kolkata
+              </p>
+              <p
+                className="text-base md:text-lg"
+                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+              >
+                7000001
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column - Contact Form */}
+          <form ref={formRef} onSubmit={handleSubmit} className="space-y-8">
+            {/* Name Fields */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="form-field">
                 <label
-                  htmlFor="name"
-                  className="block text-sm font-normal mb-2"
-                  style={{ color: "var(--text-secondary)" }}
+                  htmlFor="firstName"
+                  className="block text-sm mb-2"
+                  style={{ color: "rgba(255, 255, 255, 0.7)" }}
                 >
-                  Your Name
+                  Name (required)
                 </label>
                 <input
                   type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
+                  id="firstName"
+                  name="firstName"
+                  placeholder="First Name"
+                  value={formData.firstName}
                   onChange={handleInputChange}
                   onFocus={handleInputFocus}
                   onBlur={handleInputBlur}
-                  placeholder="John Doe"
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-transparent transition-all"
+                  className="w-full bg-transparent pb-3 text-base md:text-lg outline-none transition-all"
                   style={{
-                    border: "1px solid var(--border-color)",
-                    color: "var(--text-primary)",
+                    color: "#FFFFFF",
+                    borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
                   }}
                 />
               </div>
-
-              <div className="form-group">
+              <div className="form-field">
                 <label
-                  htmlFor="email"
-                  className="block text-sm font-normal mb-2"
-                  style={{ color: "var(--text-secondary)" }}
+                  htmlFor="lastName"
+                  className="block text-sm mb-2 opacity-0"
+                  style={{ color: "rgba(255, 255, 255, 0.7)" }}
                 >
-                  Email Address
+                  &nbsp;
                 </label>
                 <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  placeholder="Last Name"
+                  value={formData.lastName}
                   onChange={handleInputChange}
                   onFocus={handleInputFocus}
                   onBlur={handleInputBlur}
-                  placeholder="john@example.com"
-                  required
-                  className="w-full px-4 py-3 rounded-lg bg-transparent transition-all"
+                  className="w-full bg-transparent pb-3 text-base md:text-lg outline-none transition-all"
                   style={{
-                    border: "1px solid var(--border-color)",
-                    color: "var(--text-primary)",
+                    color: "#FFFFFF",
+                    borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
                   }}
                 />
               </div>
             </div>
 
-            <div className="form-group">
+            {/* Email Field */}
+            <div className="form-field">
               <label
-                htmlFor="subject"
-                className="block text-sm font-normal mb-2"
-                style={{ color: "var(--text-secondary)" }}
+                htmlFor="email"
+                className="block text-sm mb-2"
+                style={{ color: "rgba(255, 255, 255, 0.7)" }}
               >
-                Subject
+                Email (required)
               </label>
               <input
-                type="text"
-                id="subject"
-                name="subject"
-                value={formData.subject}
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
                 onChange={handleInputChange}
                 onFocus={handleInputFocus}
                 onBlur={handleInputBlur}
-                placeholder="Project Inquiry"
                 required
-                className="w-full px-4 py-3 rounded-lg bg-transparent transition-all"
+                className="w-full bg-transparent pb-3 text-base md:text-lg outline-none transition-all"
                 style={{
-                  border: "1px solid var(--border-color)",
-                  color: "var(--text-primary)",
+                  color: "#FFFFFF",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
                 }}
               />
             </div>
 
-            <div className="form-group">
+            {/* Message Field */}
+            <div className="form-field">
               <label
                 htmlFor="message"
-                className="block text-sm font-normal mb-2"
-                style={{ color: "var(--text-secondary)" }}
+                className="block text-sm mb-2"
+                style={{ color: "rgba(255, 255, 255, 0.7)" }}
               >
-                Message
+                Message (required)
               </label>
               <textarea
                 id="message"
@@ -240,155 +354,33 @@ const Contact: React.FC = () => {
                 onChange={handleInputChange}
                 onFocus={handleInputFocus}
                 onBlur={handleInputBlur}
-                placeholder="Tell me about your project..."
-                rows={6}
                 required
-                className="w-full px-4 py-3 rounded-lg bg-transparent transition-all resize-none"
+                rows={1}
+                className="w-full bg-transparent pb-3 text-base md:text-lg outline-none resize-none transition-all"
                 style={{
-                  border: "1px solid var(--border-color)",
-                  color: "var(--text-primary)",
+                  color: "#FFFFFF",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
                 }}
               />
             </div>
 
+            {/* Submit Button */}
             <button
+              ref={buttonRef}
               type="submit"
-              className="btn btn-primary w-full md:w-auto px-8 py-4 text-base font-normal"
-            >
-              Send Message
-              <span className="ml-2">→</span>
-            </button>
-          </form>
-
-          {/* Contact Info */}
-          <div ref={infoRef} className="lg:col-span-5 space-y-8">
-            <div
-              className="p-6 rounded-2xl"
+              onMouseEnter={handleButtonHover}
+              onMouseLeave={handleButtonLeave}
+              className="px-12 py-3 text-base md:text-lg font-medium tracking-wide transition-all"
               style={{
-                backgroundColor: "rgba(238, 238, 238, 0.02)",
-                border: "1px solid var(--border-color)",
+                backgroundColor: "#76ABAE",
+                color: "#FFFFFF",
               }}
             >
-              <h3
-                className="text-xl font-extrabold mb-4"
-                style={{ color: "var(--text-primary)" }}
-              >
-                Get in Touch
-              </h3>
-              <p
-                className="text-sm font-light leading-relaxed mb-6"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                I&apos;m always excited to discuss new projects, creative ideas,
-                or opportunities to be part of your visions.
-              </p>
-
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-lg"
-                    style={{ backgroundColor: "rgba(118, 171, 174, 0.1)" }}
-                  >
-                    📧
-                  </div>
-                  <div>
-                    <p
-                      className="text-xs font-light"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      Email
-                    </p>
-                    <a
-                      href="mailto:hello@souvikkarfa.com"
-                      className="text-sm font-normal hover:text-[#76ABAE] transition-colors"
-                      style={{ color: "var(--text-primary)" }}
-                    >
-                      hello@souvikkarfa.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-lg"
-                    style={{ backgroundColor: "rgba(118, 171, 174, 0.1)" }}
-                  >
-                    📍
-                  </div>
-                  <div>
-                    <p
-                      className="text-xs font-light"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      Location
-                    </p>
-                    <span
-                      className="text-sm font-normal"
-                      style={{ color: "var(--text-primary)" }}
-                    >
-                      India
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-lg"
-                    style={{ backgroundColor: "rgba(118, 171, 174, 0.1)" }}
-                  >
-                    💼
-                  </div>
-                  <div>
-                    <p
-                      className="text-xs font-light"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      Availability
-                    </p>
-                    <span
-                      className="text-sm font-normal"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      Open for Freelance
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div>
-              <h4
-                className="text-sm font-normal mb-4"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                Connect with me
-              </h4>
-              <div className="flex gap-4">
-                {["GitHub", "LinkedIn", "Twitter", "Dribbble"].map((social) => (
-                  <a
-                    key={social}
-                    href="#"
-                    className="px-4 py-2 rounded-full text-sm font-normal transition-all hover:scale-105"
-                    style={{
-                      border: "1px solid var(--border-color)",
-                      color: "var(--text-primary)",
-                    }}
-                  >
-                    {social}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+              SUBMIT
+            </button>
+          </form>
         </div>
       </div>
-
-      {/* Decorative line */}
-      <div
-        className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-48 h-px"
-        style={{ backgroundColor: "var(--border-color)" }}
-      />
     </section>
   );
 };

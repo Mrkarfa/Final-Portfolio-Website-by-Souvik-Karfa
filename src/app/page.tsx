@@ -47,11 +47,11 @@ export default function Home() {
         style={{ backgroundColor: "var(--border-color)" }}
       />
 
-      {/* Projects Section */}
-      <Project />
-
       {/* About Section */}
       <About />
+      
+      {/* Projects Section */}
+      <Project />
 
       {/* Skills Section */}
       <Skill />

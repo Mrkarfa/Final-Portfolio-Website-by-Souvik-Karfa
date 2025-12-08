@@ -9,65 +9,137 @@ gsap.registerPlugin(ScrollTrigger);
 
 const About: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
+  const topBarRef = useRef<HTMLDivElement>(null);
+  const leftTextRef = useRef<HTMLDivElement>(null);
+  const imageCardRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const largeTextRef = useRef<HTMLDivElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Title animation
-      gsap.fromTo(
-        titleRef.current,
-        { opacity: 0, x: -100 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 1,
-          ease: "power3.out",
+      // Top bar animation - fade in with stagger from top
+      if (topBarRef.current) {
+        gsap.fromTo(
+          topBarRef.current.children,
+          { opacity: 0, y: -30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // Left text animation - slide in from left
+      if (leftTextRef.current) {
+        gsap.fromTo(
+          leftTextRef.current.children,
+          { opacity: 0, x: -60 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            stagger: 0.15,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: leftTextRef.current,
+              start: "top 75%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
+
+      // Profile image card - scale in with subtle rotation
+      if (imageCardRef.current) {
+        gsap.fromTo(
+          imageCardRef.current,
+          { opacity: 0, scale: 0.85, rotation: -5 },
+          {
+            opacity: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 1.2,
+            ease: "back.out(1.2)",
+            scrollTrigger: {
+              trigger: imageCardRef.current,
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Continuous floating animation
+        gsap.to(imageCardRef.current, {
+          y: -15,
+          duration: 2.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
-            end: "top 50%",
-            toggleActions: "play none none reverse",
+            start: "top bottom",
+            end: "bottom top",
           },
-        }
-      );
+        });
+      }
 
-      // Content animation
-      gsap.fromTo(
-        contentRef.current?.children || [],
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.2,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: contentRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
+      // Button animation - fade in from right
+      if (buttonRef.current) {
+        gsap.fromTo(
+          buttonRef.current,
+          { opacity: 0, x: 60 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: buttonRef.current,
+              start: "top 75%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
 
-      // Image parallax
-      gsap.fromTo(
-        imageRef.current,
-        { y: 100, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.2,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: imageRef.current,
-            start: "top 90%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    });
+      // Infinite marquee animation for large text
+      if (marqueeRef.current) {
+        const marqueeContent = marqueeRef.current;
+        
+        // Initial fade in
+        gsap.fromTo(
+          largeTextRef.current,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: largeTextRef.current,
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Infinite horizontal scroll
+        gsap.to(marqueeContent, {
+          x: "-50%",
+          duration: 20,
+          ease: "none",
+          repeat: -1,
+        });
+      }
+    }, sectionRef);
 
     return () => ctx.revert();
   }, []);
@@ -76,128 +148,161 @@ const About: React.FC = () => {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-20 md:py-32"
+      className="relative min-h-screen flex flex-col overflow-hidden"
       style={{ backgroundColor: "var(--bg-dark)" }}
     >
-      <div className="container mx-auto px-6 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-          {/* Left Content */}
-          <div className="lg:col-span-7 order-2 lg:order-1">
-            <h2
-              ref={titleRef}
-              className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-8 leading-tight"
-              style={{ color: "var(--text-primary)" }}
+      {/* Top Bar */}
+      <div
+        ref={topBarRef}
+        className="absolute top-0 left-0 right-0 z-10 px-4 sm:px-8 md:px-12 lg:px-16 py-6 md:py-8 lg:py-10"
+      >
+        <div className="flex justify-between items-center text-xs sm:text-sm md:text-base">
+          <span style={{ color: "var(--text-primary)" }}>02//</span>
+          <div
+            className="hidden sm:flex gap-2 md:gap-3 text-xs md:text-sm"
+            style={{ color: "var(--text-primary)" }}
+          >
+            <span>LI</span>
+            <span>/</span>
+            <span>GI</span>
+            <span>/</span>
+            <span>IN</span>
+            <span>/</span>
+            <span>TW</span>
+            <span>/</span>
+            <span>BE</span>
+            <span>/</span>
+            <span>DR</span>
+          </div>
+          <span style={{ color: "var(--text-primary)" }}>//06</span>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex items-center px-4 sm:px-8 md:px-12 lg:px-16 pt-24 sm:pt-28 md:pt-32 pb-32 sm:pb-40 md:pb-48">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-6 sm:px-10 md:px-16 lg:px-20">
+          {/* Left Text */}
+          <div
+            ref={leftTextRef}
+            className="lg:col-span-3 space-y-2 order-2 lg:order-1"
+          >
+            <p
+              className="text-sm sm:text-base md:text-lg font-light leading-relaxed"
+              style={{ color: "var(--text-secondary)" }}
             >
-              About Me
-              <span
-                className="block text-lg md:text-xl font-light mt-2"
-                style={{ color: "var(--accent)" }}
-              >
-                Full Stack Developer
-              </span>
-            </h2>
+              Currently, I am a Full Stack Developer, & working
+            </p>
+            <p
+              className="text-sm sm:text-base md:text-lg font-light leading-relaxed"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              as a Freelancer only.
+            </p>
+            <p
+              className="text-sm sm:text-base md:text-lg font-light leading-relaxed"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Currently, I am a Full Stack Developer, & working
+            </p>
+          </div>
 
-            <div ref={contentRef} className="space-y-6">
-              <p
-                className="text-base md:text-lg leading-relaxed"
-                style={{ color: "var(--text-secondary)" }}
+          {/* Center Profile Image */}
+          <div className="lg:col-span-6 flex justify-center order-1 lg:order-2">
+            <div
+              ref={imageCardRef}
+              className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[380px] lg:max-w-[420px] aspect-3/4"
+            >
+              <div
+                className="w-full h-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden"
+                style={{ backgroundColor: "#e8e3d8" }}
               >
-                I&apos;m a creative developer passionate about building
-                beautiful digital experiences. With a strong foundation in both
-                frontend and backend technologies, I specialize in creating
-                seamless, user-centric applications that make a lasting impact.
-              </p>
-
-              <p
-                className="text-base md:text-lg leading-relaxed"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                My approach combines technical expertise with creative
-                problem-solving, ensuring every project I undertake is not just
-                functional, but also visually stunning and intuitive to use.
-              </p>
-
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-6 pt-8">
-                <div className="text-center md:text-left">
-                  <h4
-                    className="text-3xl md:text-4xl font-extrabold"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    3+
-                  </h4>
-                  <p
-                    className="text-sm font-light mt-1"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    Years Experience
-                  </p>
-                </div>
-                <div className="text-center md:text-left">
-                  <h4
-                    className="text-3xl md:text-4xl font-extrabold"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    50+
-                  </h4>
-                  <p
-                    className="text-sm font-light mt-1"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    Projects Completed
-                  </p>
-                </div>
-                <div className="text-center md:text-left col-span-2 md:col-span-1">
-                  <h4
-                    className="text-3xl md:text-4xl font-extrabold"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    30+
-                  </h4>
-                  <p
-                    className="text-sm font-light mt-1"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    Happy Clients
-                  </p>
-                </div>
+                <Image
+                  src="/Gemini_Generated_Image_km3lm9km3lm9km3l.png"
+                  alt="Souvik Karfa - Full Stack Developer"
+                  fill
+                  className="object-cover object-center rounded-3xl sm:rounded-[2.5rem]"
+                  priority
+                />
               </div>
             </div>
           </div>
 
-          {/* Right Image */}
-          <div ref={imageRef} className="lg:col-span-5 order-1 lg:order-2">
-            <div className="relative">
+          {/* Right Button */}
+          <div className="lg:col-span-3 flex justify-center lg:justify-end order-3">
+            <button
+              ref={buttonRef}
+              className="group relative px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base md:text-lg font-normal tracking-wide overflow-hidden transition-all duration-500"
+              style={{
+                backgroundColor: "var(--accent)",
+                color: "var(--bg-dark)",
+              }}
+              onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                // Magnetic effect - move button toward cursor
+                gsap.to(e.currentTarget, {
+                  x: x * 0.3,
+                  y: y * 0.3,
+                  scale: 1.05,
+                  duration: 0.4,
+                  ease: "power2.out",
+                });
+              }}
+              onMouseLeave={(e) => {
+                // Reset position and scale
+                gsap.to(e.currentTarget, {
+                  x: 0,
+                  y: 0,
+                  scale: 1,
+                  duration: 0.5,
+                  ease: "elastic.out(1, 0.5)",
+                });
+              }}
+            >
+              <span className="relative z-10">KNOW MORE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Large Typography - Infinite Marquee */}
+      <div
+        ref={largeTextRef}
+        className="absolute bottom-0 left-0 right-0 overflow-hidden pointer-events-none"
+        style={{ height: "clamp(120px, 25vw, 400px)" }}
+      >
+        <div className="relative w-full h-full flex items-end">
+          <div
+            ref={marqueeRef}
+            className="flex whitespace-nowrap"
+            style={{ willChange: "transform" }}
+          >
+            {/* Duplicate the text twice for seamless loop */}
+            {[1, 2].map((index) => (
               <div
-                className="relative aspect-[4/5] rounded-2xl overflow-hidden"
+                key={index}
+                className="text-[clamp(80px,16vw,280px)] font-extrabold leading-none tracking-tight flex items-center"
                 style={{
-                  border: "2px solid var(--border-color)",
+                  color: "var(--text-primary)",
+                  fontWeight: 800,
+                  letterSpacing: "-0.02em",
                 }}
               >
-                <Image
-                  src="/coffee.jpg"
-                  alt="About Souvik Karfa"
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#222831] via-transparent to-transparent opacity-60" />
+                <span className="inline-block">SOU</span>
+                <span className="inline-block ml-4 sm:ml-6 md:ml-8">VIK</span>
+                <span className="inline-block ml-4 sm:ml-6 md:ml-8">KARFA</span>
+                <span className="inline-block ml-8 sm:ml-12 md:ml-16">•</span>
               </div>
-
-              {/* Decorative accent */}
-              <div
-                className="absolute -bottom-4 -right-4 w-3/4 h-3/4 rounded-2xl -z-10"
-                style={{
-                  border: "2px solid var(--accent)",
-                  opacity: 0.3,
-                }}
-              />
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
       {/* Background decoration */}
       <div
-        className="absolute top-1/2 right-0 w-96 h-96 rounded-full blur-3xl -z-10 opacity-10"
+        className="absolute top-1/2 right-0 w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 rounded-full blur-3xl -z-10 opacity-5"
         style={{ backgroundColor: "var(--accent)" }}
       />
     </section>
