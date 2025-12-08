@@ -155,7 +155,7 @@ const Contact: React.FC = () => {
     e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     gsap.to(e.target, {
-      borderBottomColor: "rgba(255, 255, 255, 0.2)",
+      borderBottomColor: "rgba(255, 255, 255, 0.3)",
       duration: 0.3,
       ease: "power2.out",
     });
@@ -181,32 +181,32 @@ const Contact: React.FC = () => {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative min-h-screen flex items-center justify-center py-20 px-6 md:px-12 lg:px-24"
+      className="relative min-h-screen py-16 px-6 md:px-12 lg:px-16"
       style={{
-        backgroundColor: "#2C3E50",
+        backgroundColor: "#1a2332",
       }}
     >
-      <div className="w-full max-w-7xl">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Section Header */}
         <div
           ref={sectionNumberRef}
-          className="flex items-center justify-between mb-8 md:mb-12"
+          className="flex items-center justify-between mb-12 md:mb-16"
         >
           <span
-            className="text-sm md:text-base tracking-wider"
-            style={{ color: "rgba(255, 255, 255, 0.6)" }}
+            className="text-sm tracking-wider"
+            style={{ color: "rgba(255, 255, 255, 0.5)" }}
           >
             06//
           </span>
           <span
-            className="text-sm md:text-base tracking-wider"
-            style={{ color: "rgba(255, 255, 255, 0.6)" }}
+            className="text-sm tracking-widest"
+            style={{ color: "rgba(255, 255, 255, 0.5)" }}
           >
             CONTACT
           </span>
           <span
-            className="text-sm md:text-base tracking-wider"
-            style={{ color: "rgba(255, 255, 255, 0.6)" }}
+            className="text-sm tracking-wider"
+            style={{ color: "rgba(255, 255, 255, 0.5)" }}
           >
             //06
           </span>
@@ -215,42 +215,43 @@ const Contact: React.FC = () => {
         {/* Main Heading */}
         <h2
           ref={headingRef}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold text-center mb-16 md:mb-24"
-          style={{ color: "#FFFFFF" }}
+          className="text-6xl md:text-8xl lg:text-9xl font-bold text-center mb-20 md:mb-28"
+          style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          Contact me
+          <span style={{ color: "#76ABAE" }}>C</span>
+          <span style={{ color: "#FFFFFF" }}>ontact me</span>
         </h2>
 
         {/* Two Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Left Column - Contact Information */}
-          <div ref={contactInfoRef} className="space-y-6">
+          <div ref={contactInfoRef} className="space-y-4">
             <div className="contact-info-item">
               <p
-                className="text-base md:text-lg"
-                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+                className="text-sm md:text-base"
+                style={{ color: "rgba(255, 255, 255, 0.85)" }}
               >
                 souvikkarfa40227@gmail.com
               </p>
             </div>
             <div className="contact-info-item">
               <p
-                className="text-base md:text-lg"
-                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+                className="text-sm md:text-base"
+                style={{ color: "rgba(255, 255, 255, 0.85)" }}
               >
                 Ph No. - 7872132879
               </p>
             </div>
-            <div className="contact-info-item">
+            <div className="contact-info-item mt-6">
               <p
-                className="text-base md:text-lg"
-                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+                className="text-sm md:text-base"
+                style={{ color: "rgba(255, 255, 255, 0.85)" }}
               >
                 Kala Bagan, Kolkata
               </p>
               <p
-                className="text-base md:text-lg"
-                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+                className="text-sm md:text-base"
+                style={{ color: "rgba(255, 255, 255, 0.85)" }}
               >
                 7000001
               </p>
@@ -258,57 +259,53 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Right Column - Contact Form */}
-          <form ref={formRef} onSubmit={handleSubmit} className="space-y-8">
-            {/* Name Fields */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="form-field">
-                <label
-                  htmlFor="firstName"
-                  className="block text-sm mb-2"
-                  style={{ color: "rgba(255, 255, 255, 0.7)" }}
-                >
-                  Name (required)
-                </label>
-                <input
-                  type="text"
-                  id="firstName"
-                  name="firstName"
-                  placeholder="First Name"
-                  value={formData.firstName}
-                  onChange={handleInputChange}
-                  onFocus={handleInputFocus}
-                  onBlur={handleInputBlur}
-                  required
-                  className="w-full bg-transparent pb-3 text-base md:text-lg outline-none transition-all"
-                  style={{
-                    color: "#FFFFFF",
-                    borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
-                  }}
-                />
-              </div>
-              <div className="form-field">
-                <label
-                  htmlFor="lastName"
-                  className="block text-sm mb-2 opacity-0"
-                  style={{ color: "rgba(255, 255, 255, 0.7)" }}
-                >
-                  &nbsp;
-                </label>
-                <input
-                  type="text"
-                  id="lastName"
-                  name="lastName"
-                  placeholder="Last Name"
-                  value={formData.lastName}
-                  onChange={handleInputChange}
-                  onFocus={handleInputFocus}
-                  onBlur={handleInputBlur}
-                  className="w-full bg-transparent pb-3 text-base md:text-lg outline-none transition-all"
-                  style={{
-                    color: "#FFFFFF",
-                    borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
-                  }}
-                />
+          <form ref={formRef} onSubmit={handleSubmit} className="space-y-10">
+            {/* Name Label */}
+            <div className="form-field">
+              <label
+                className="block text-sm mb-4 font-medium"
+                style={{ color: "#76ABAE" }}
+              >
+                Name (required)
+              </label>
+              
+              {/* Name Fields Row */}
+              <div className="grid grid-cols-2 gap-8">
+                <div>
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="First Name"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    onFocus={handleInputFocus}
+                    onBlur={handleInputBlur}
+                    required
+                    className="w-full bg-transparent pb-2 text-sm outline-none transition-all placeholder-opacity-60"
+                    style={{
+                      color: "#FFFFFF",
+                      borderBottom: "1px solid rgba(255, 255, 255, 0.3)",
+                    }}
+                  />
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="Last Name"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    onFocus={handleInputFocus}
+                    onBlur={handleInputBlur}
+                    className="w-full bg-transparent pb-2 text-sm outline-none transition-all placeholder-opacity-60"
+                    style={{
+                      color: "#FFFFFF",
+                      borderBottom: "1px solid rgba(255, 255, 255, 0.3)",
+                    }}
+                  />
+                </div>
               </div>
             </div>
 
@@ -316,8 +313,8 @@ const Contact: React.FC = () => {
             <div className="form-field">
               <label
                 htmlFor="email"
-                className="block text-sm mb-2"
-                style={{ color: "rgba(255, 255, 255, 0.7)" }}
+                className="block text-sm mb-4"
+                style={{ color: "rgba(255, 255, 255, 0.6)" }}
               >
                 Email (required)
               </label>
@@ -330,10 +327,10 @@ const Contact: React.FC = () => {
                 onFocus={handleInputFocus}
                 onBlur={handleInputBlur}
                 required
-                className="w-full bg-transparent pb-3 text-base md:text-lg outline-none transition-all"
+                className="w-full bg-transparent pb-2 text-sm outline-none transition-all"
                 style={{
                   color: "#FFFFFF",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.3)",
                 }}
               />
             </div>
@@ -342,8 +339,8 @@ const Contact: React.FC = () => {
             <div className="form-field">
               <label
                 htmlFor="message"
-                className="block text-sm mb-2"
-                style={{ color: "rgba(255, 255, 255, 0.7)" }}
+                className="block text-sm mb-4"
+                style={{ color: "rgba(255, 255, 255, 0.6)" }}
               >
                 Message (required)
               </label>
@@ -356,31 +353,42 @@ const Contact: React.FC = () => {
                 onBlur={handleInputBlur}
                 required
                 rows={1}
-                className="w-full bg-transparent pb-3 text-base md:text-lg outline-none resize-none transition-all"
+                className="w-full bg-transparent pb-2 text-sm outline-none resize-none transition-all"
                 style={{
                   color: "#FFFFFF",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.3)",
                 }}
               />
             </div>
 
             {/* Submit Button */}
-            <button
-              ref={buttonRef}
-              type="submit"
-              onMouseEnter={handleButtonHover}
-              onMouseLeave={handleButtonLeave}
-              className="px-12 py-3 text-base md:text-lg font-medium tracking-wide transition-all"
-              style={{
-                backgroundColor: "#76ABAE",
-                color: "#FFFFFF",
-              }}
-            >
-              SUBMIT
-            </button>
+            <div className="pt-4">
+              <button
+                ref={buttonRef}
+                type="submit"
+                onMouseEnter={handleButtonHover}
+                onMouseLeave={handleButtonLeave}
+                className="px-16 py-3 text-sm font-medium tracking-widest transition-all"
+                style={{
+                  backgroundColor: "#76ABAE",
+                  color: "#1a2332",
+                }}
+              >
+                SUBMIT
+              </button>
+            </div>
           </form>
         </div>
       </div>
+
+      {/* Global Styles for Placeholder */}
+      <style>{`
+        input::placeholder,
+        textarea::placeholder {
+          color: rgba(255, 255, 255, 0.5);
+          font-size: 0.875rem;
+        }
+      `}</style>
     </section>
   );
 };

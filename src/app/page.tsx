@@ -10,8 +10,6 @@ import Hero from "@/components/ui/Hero";
 import About from "@/components/ui/About";
 import Project from "@/components/ui/Project";
 import Skill from "@/components/ui/Skill";
-import Blog from "@/components/ui/Blog";
-import Reviews from "@/components/ui/Reviews";
 import Contact from "@/components/universal/Contact";
 import Footer from "@/components/universal/Footer";
 
@@ -61,12 +59,6 @@ export default function Home() {
         className="w-full h-px"
         style={{ backgroundColor: "var(--border-color)" }}
       />
-
-      {/* Blog Section */}
-      <Blog />
-
-      {/* Reviews Section */}
-      <Reviews />
 
       {/* Contact Section */}
       <Contact />
